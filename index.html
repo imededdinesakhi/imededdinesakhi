@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Imed Eddine Sakhi | Portfolio</title>
+    <style>
+        :root {
+            --primary-color: #0076f4;
+            --dark-color: #1a1a1a;
+            --light-bg: #f9f9f9;
+            --text-color: #333;
+            --text-muted: #666;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: #ffffff;
+            border-bottom: 1px solid #eaeaea;
+            padding: 1.5rem 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--dark-color);
+        }
+
+        .logo span {
+            color: var(--primary-color);
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-color);
+            margin-left: 2rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary-color);
+        }
+
+        .hero {
+            padding: 5rem 10%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            background: linear-gradient(135deg, #ffffff 0%, var(--light-bg) 100%);
+            min-height: 70vh;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            color: var(--dark-color);
+            margin-bottom: 1rem;
+        }
+
+        .hero h2 {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero p {
+            max-width: 600px;
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 0.8rem 2rem;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        .btn:hover {
+            background-color: #005ec4;
+            transform: translateY(-2px);
+        }
+
+        .section {
+            padding: 5rem 10%;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            color: var(--dark-color);
+            margin-bottom: 3rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--primary-color);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .project-card {
+            background: white;
+            border: 1px solid #eaeaea;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        }
+
+        .project-img {
+            width: 100%;
+            height: 200px;
+            background-color: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #888;
+            font-weight: bold;
+            font-size: 1.1rem;
+            /* استبدل src لاحقًا برابط صورتك الحقيقية */
+            object-fit: cover;
+        }
+
+        .project-info {
+            padding: 1.5rem;
+        }
+
+        .project-tags {
+            margin-bottom: 1rem;
+        }
+
+        .tag {
+            display: inline-block;
+            background-color: #eef5fc;
+            color: var(--primary-color);
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-title {
+            font-size: 1.3rem;
+            color: var(--dark-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .project-desc {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+            height: 60px;
+            overflow: hidden;
+        }
+
+        .project-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .project-btn {
+            flex: 1;
+            text-align: center;
+            padding: 0.6rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+
+        .btn-code {
+            background-color: #f1f1f1;
+            color: var(--dark-color);
+        }
+
+        .btn-code:hover {
+            background-color: #e2e2e2;
+        }
+
+        .btn-live {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-live:hover {
+            background-color: #005ec4;
+        }
+
+        footer {
+            background-color: var(--dark-color);
+            color: #999;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 5rem;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            header { padding: 1rem 5%; }
+            nav { display: none; } /* يمكنك لاحقاً عمل قائمة للهاتف */
+            .hero { padding: 4rem 5%; }
+            .hero h1 { font-size: 2.2rem; }
+            .section { padding: 4rem 5%; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Imed<span>.</span></div>
+        <nav>
+            <a href="#about">About</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <section class="hero" id="about">
+        <h1>Hi, I'm Imed Eddine Sakhi</h1>
+        <h2>Administrative Assistant & Web Developer</h2>
+        <p>
+            An organized professional with a National Professional Certificate in Administrative Data Archiving and a strong technical background in Web Development. 5-star freelancer on Fiverr with 40+ international clients.
+        </p>
+        <!-- ضع هنا بريدك الإلكتروني كجهة اتصال مباشرة أو رابط التحميل لـ CV -->
+        <a href="mailto:saisosa24@gmail.com" class="btn">Get In Touch</a>
+    </section>
+
+    <section class="section" id="projects">
+        <h2 class="section-title">My Projects</h2>
+        <div class="projects-grid">
+            
+            <!-- المشروع الأول -->
+            <div class="project-card">
+                <!-- استبدل الرابط المؤقت بصورة مشروعك الحقيقي لاحقاً -->
+                <img src="https://via.placeholder.com/350x200?text=E-commerce+Platform" alt="Project 1" class="project-img">
+                <div class="project-info">
+                    <div class="project-tags">
+                        <span class="tag">PHP (OOP)</span>
+                        <span class="tag">MySQL</span>
+                        <span class="tag">JS</span>
+                        <span class="tag">Bootstrap</span>
+                    </div>
+                    <h3 class="project-title">Custom E-commerce Platform</h3>
+                    <p class="project-desc">A complete database-driven e-commerce platform built from scratch, utilizing secure APIs and region-based pricing logic.</p>
+                    <div class="project-links">
+                        <a href="https://github.com" target="_blank" class="project-btn btn-code">View Code</a>
+                        <a href="#" class="project-btn btn-live">Live Demo</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- المشروع الثاني -->
+            <div class="project-card">
+                <img src="https://via.placeholder.com/350x200?text=Medical+Reservation+System" alt="Project 2" class="project-img">
+                <div class="project-info">
+                    <div class="project-tags">
+                        <span class="tag">PHP</span>
+                        <span class="tag">MySQL</span>
+                        <span class="tag">jQuery</span>
+                    </div>
+                    <h3 class="project-title">Medical Reservation Web App</h3>
+                    <p class="project-desc">A customized booking system featuring direct scheduling, database management, and interactive admin control panels.</p>
+                    <div class="project-links">
+                        <a href="https://github.com" target="_blank" class="project-btn btn-code">View Code</a>
+                        <a href="#" class="project-btn btn-live">Live Demo</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- المشروع الثالث -->
+            <div class="project-card">
+                <img src="https://via.placeholder.com/350x200?text=CS50+Final+Project" alt="Project 3" class="project-img">
+                <div class="project-info">
+                    <div class="project-tags">
+                        <span class="tag">C / C++</span>
+                        <span class="tag">Data Structures</span>
+                        <span class="tag">Systems</span>
+                    </div>
+                    <h3 class="project-title">CS50 Systems Application</h3>
+                    <p class="project-desc">Highly optimized system structures implementing standard CS50 fundamentals to solve logical data problems.</p>
+                    <div class="project-links">
+                        <a href="https://github.com" target="_blank" class="project-btn btn-code">View Code</a>
+                        <a href="#" class="project-btn btn-live">Live Demo</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer id="contact">
+        <p>&copy; 2026 Imed Eddine Sakhi. Open for volunteering and collaboration opportunities.</p>
+    </footer>
+
+</body>
+</html>
